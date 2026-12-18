@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import type { Book } from '../lib/books';
+import { copy, type Lang } from '../lib/i18n';
+import Icon from './Icon.astro';
+
+interface Props {
+  book: Book;
+  lang: Lang;
+}
+
+const { book, lang } = Astro.props;
+const c = copy[lang];
+const fullTitle = book.volume ? `${book.title} (${book.volume})` : book.title;
+---
+
+<a
+  class="book-card"
+  href={book.url}
+  target="_blank"
+  rel="noopener noreferrer"
+  data-category={book.category}
+  data-track={`book-${book.id}`}
+>
+  <div class="book-card__cover">
+    <Image
+      src={book.cover}
+      alt={c.coverAlt(fullTitle)}
+      widths={[280, 400, 560]}
+      sizes="(max-width: 560px) 46vw, (max-width: 760px) 44vw, (max-width: 1080px) 30vw, 275px"
+      format="webp"
+      quality={82}
+      loading="lazy"
+      decoding="async"
+    />
+  </div>
+
+  <div class="book-card__meta">
+    <span>{c.categories[book.category]}</span>
+    <span class="book-card__lang">{c.languageNames[book.language]}</span>
+  </div>
+
+  <h3 class="book-card__title">
+    {book.title}
+    {book.volume && <span class="book-card__volume">{book.volume}</span>}
+  </h3>
+
+  {
+    book.author && (
+      <p class="book-card__author">
+        {c.catalog.by} {book.author}
+      </p>
+    )
+  }
+
+  <p class="book-card__blurb">{book.blurb[lang]}</p>
+
+  <span class="book-card__cta">
+    {c.catalog.cta}
+    <span class="sr-only"> — {fullTitle} ({c.openInNewTab})</span>
+    <Icon name="arrow-up-right" size={14} />
+  </span>
+</a>

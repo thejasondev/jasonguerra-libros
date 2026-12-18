@@ -1,0 +1,79 @@
+---
+import { Image } from 'astro:assets';
+import logoMark from '../assets/logo-mark.png';
+import Icon from './Icon.astro';
+import { copy, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = copy[lang];
+const isEs = lang === 'es';
+const home = isEs ? '/' : '/en/';
+const sectionIds = isEs
+  ? { books: '#libros', about: '#autor', share: '#compartir' }
+  : { books: '#books', about: '#about', share: '#share' };
+---
+
+<header class="site-header">
+  <div class="shell site-header__inner">
+    <a class="brand" href={home} aria-label={`${c.brand} — ${c.nav.home}`}>
+      <Image
+        src={logoMark}
+        alt=""
+        width={42}
+        height={42}
+        class="brand__mark"
+        loading="eager"
+        decoding="async"
+      />
+      <span class="brand__text">
+        <span class="brand__name">{c.brand}</span>
+        <span class="brand__role">{c.brandRole}</span>
+      </span>
+    </a>
+
+    <nav class="site-nav" aria-label={isEs ? 'Navegación principal' : 'Primary navigation'}>
+      <a class="site-nav__link" href={sectionIds.books}>{c.nav.books}</a>
+      <a class="site-nav__link" href={sectionIds.about}>{c.nav.about}</a>
+      <a class="site-nav__link" href={sectionIds.share}>{c.nav.share}</a>
+    </nav>
+
+    <div class="header-actions">
+      <div class="lang-switch" role="group" aria-label={isEs ? 'Idioma' : 'Language'}>
+        <a
+          class="lang-switch__link"
+          href="/"
+          hreflang="es"
+          lang="es"
+          aria-current={isEs ? 'true' : undefined}
+        >
+          ES
+        </a>
+        <a
+          class="lang-switch__link"
+          href="/en/"
+          hreflang="en"
+          lang="en"
+          aria-current={!isEs ? 'true' : undefined}
+        >
+          EN
+        </a>
+      </div>
+
+      <a
+        class="btn btn--navy btn--header"
+        href={c.authorUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        data-track="header-author"
+      >
+        <span class="hidden sm:inline">{c.nav.author}</span>
+        <span class="sm:hidden">{c.nav.authorShort}</span>
+        <Icon name="arrow-up-right" size={14} />
+      </a>
+    </div>
+  </div>
+</header>

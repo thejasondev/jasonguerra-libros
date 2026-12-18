@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import logoMark from '../assets/logo-mark.png';
+import { copy, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = copy[lang];
+const isEs = lang === 'es';
+const home = isEs ? '/' : '/en/';
+const sectionIds = isEs
+  ? { books: '#libros', about: '#autor', share: '#compartir' }
+  : { books: '#books', about: '#about', share: '#share' };
+---
+
+<footer class="site-footer">
+  <div class="shell">
+    <div class="footer__top">
+      <a class="footer-brand" href={home}>
+        <Image src={logoMark} alt="" width={42} height={42} loading="lazy" decoding="async" />
+        <span>
+          <strong>{c.brand}</strong>
+          <span>{c.footer.tagline}</span>
+        </span>
+      </a>
+
+      <nav class="footer-nav" aria-label={c.footer.navLabel}>
+        <a href={sectionIds.books}>{c.nav.books}</a>
+        <a href={sectionIds.about}>{c.nav.about}</a>
+        <a href={sectionIds.share}>{c.nav.share}</a>
+        <a href={c.authorUrl} target="_blank" rel="noopener noreferrer">
+          {c.nav.author}<span aria-hidden="true"> ↗</span>
+        </a>
+      </nav>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="footer__legal">
+        <p>{c.footer.rights}</p>
+        <p>{c.footer.disclaimer}</p>
+      </div>
+      <a class="footer__toplink" href="#top">{c.footer.top}<span aria-hidden="true"> ↑</span></a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import logoJgg from '../assets/logo-jgg.png';
+import Icon from './Icon.astro';
+import { copy, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = copy[lang];
+const isEs = lang === 'es';
+const sectionId = isEs ? 'autor' : 'about';
+---
+
+<section class="author" id={sectionId} aria-labelledby="author-title">
+  <div class="shell author__grid">
+    <div class="author-card">
+      <Image
+        src={logoJgg}
+        alt={c.about.logoAlt}
+        widths={[320, 480, 640]}
+        sizes="(max-width: 960px) 300px, 320px"
+        loading="lazy"
+        decoding="async"
+      />
+      <p class="author-card__name">{c.brand}</p>
+      <p class="author-card__role">{c.about.role}</p>
+    </div>
+
+    <div class="author-copy">
+      <p class="eyebrow">{c.about.eyebrow}</p>
+      <h2 class="author__title" id="author-title" set:html={c.about.titleHtml}></h2>
+      <p class="author__text">{c.about.paragraph1}</p>
+      <p class="author__text">{c.about.paragraph2}</p>
+
+      <div class="author__actions">
+        <a
+          class="btn btn--gold"
+          href={c.authorUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="about-author"
+        >
+          {c.about.cta}
+          <span class="sr-only"> ({c.openInNewTab})</span>
+          <Icon name="arrow-up-right" size={17} />
+        </a>
+        <p class="author__note">{c.about.note}</p>
+      </div>
+
+      <a
+        class="author__handle"
+        href={c.authorUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        {c.about.handle}
+        <span class="sr-only"> ({c.openInNewTab})</span>
+      </a>
+    </div>
+  </div>
+</section>

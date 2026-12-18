@@ -1,0 +1,88 @@
+---
+import Analytics from '@vercel/analytics/astro';
+import '../styles/global.css';
+import { copy, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+  title: string;
+  description: string;
+  path: string;
+  ogImage?: string;
+  ogImageAlt?: string;
+  jsonLd?: Record<string, unknown>;
+}
+
+const { lang, title, description, path, ogImage, ogImageAlt, jsonLd } = Astro.props;
+const c = copy[lang];
+const site = Astro.site ?? new URL('https://jasonguerra.vercel.app');
+const canonical = new URL(path, site).href;
+const esUrl = new URL('/', site).href;
+const enUrl = new URL('/en/', site).href;
+const ogImageUrl = new URL(ogImage ?? `/og/og-${lang}.png`, site).href;
+const ogAlt = ogImageAlt ?? c.seo.ogAlt;
+const jsonLdString = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : null;
+const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
+const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
+---
+
+<!doctype html>
+<html lang={c.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="es" href={esUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={esUrl} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+    <meta name="author" content="Jason Guerra Gutierrez" />
+    <meta name="theme-color" content="#0a1e3f" />
+    <meta name="color-scheme" content="light" />
+    {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
+    {bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
+
+    <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
+    <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={c.seo.siteName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content={c.ogLocale} />
+    <meta property="og:locale:alternate" content={c.ogLocaleAlt} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ogAlt} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+    <meta name="twitter:image:alt" content={ogAlt} />
+
+    {jsonLdString && <script is:inline type="application/ld+json" set:html={jsonLdString} />}
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">{c.skip}</a>
+    <slot />
+    <Analytics />
+    <script>
+      import { track } from '@vercel/analytics';
+
+      document.addEventListener('click', (event) => {
+        const element = event.target instanceof Element ? event.target.closest<HTMLElement>('[data-track]') : null;
+        if (!element) return;
+        const target = element.dataset.track ?? 'unknown';
+        track('outbound_click', { target });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Stats from '../components/Stats.astro';
+import Catalog from '../components/Catalog.astro';
+import AuthorBand from '../components/AuthorBand.astro';
+import ShareQR from '../components/ShareQR.astro';
+import Footer from '../components/Footer.astro';
+import { copy, type Lang } from '../lib/i18n';
+import { buildHomeSchema } from '../lib/schema';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = copy[lang];
+const site = Astro.site ?? new URL('https://jasonguerra.vercel.app');
+const path = lang === 'es' ? '/' : '/en/';
+const jsonLd = buildHomeSchema(lang, site);
+---
+
+<BaseLayout
+  lang={lang}
+  title={c.seo.homeTitle}
+  description={c.seo.homeDescription}
+  path={path}
+  ogImage={`/og/og-${lang}.png`}
+  ogImageAlt={c.seo.ogAlt}
+  jsonLd={jsonLd}
+>
+  <Header lang={lang} />
+  <main id="main">
+    <Hero lang={lang} />
+    <Stats lang={lang} />
+    <Catalog lang={lang} />
+    <AuthorBand lang={lang} />
+    <ShareQR lang={lang} />
+  </main>
+  <Footer lang={lang} />
+</BaseLayout>

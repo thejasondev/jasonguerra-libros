@@ -1,0 +1,102 @@
+---
+import BookCard from './BookCard.astro';
+import { CATEGORY_ORDER, books } from '../lib/books';
+import { copy, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = copy[lang];
+const isEs = lang === 'es';
+const sectionId = isEs ? 'libros' : 'books';
+---
+
+<section class="catalog" id={sectionId} aria-labelledby="catalog-title" data-catalog>
+  <div class="shell">
+    <div class="catalog__head">
+      <div>
+        <p class="eyebrow">{c.catalog.eyebrow}</p>
+        <h2 class="section-title" id="catalog-title">{c.catalog.title}</h2>
+      </div>
+      <p class="section-lead catalog__intro">{c.catalog.intro}</p>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-chips" role="group" aria-label={c.catalog.filterLabel}>
+        <button class="filter-chip" type="button" data-filter="all" aria-pressed="true" aria-controls="catalog-grid">
+          {c.catalog.all}
+        </button>
+        {
+          CATEGORY_ORDER.map((category) => (
+            <button
+              class="filter-chip"
+              type="button"
+              data-filter={category}
+              aria-pressed="false"
+              aria-controls="catalog-grid"
+            >
+              {c.categories[category]}
+            </button>
+          ))
+        }
+      </div>
+
+      <p
+        class="filter-count"
+        role="status"
+        aria-live="polite"
+        data-book-count
+        data-all={c.catalog.countAll}
+        data-template={c.catalog.countFiltered}
+      >
+        {c.catalog.countAll}
+      </p>
+    </div>
+
+    <div class="book-grid" id="catalog-grid" data-book-grid>
+      {books.map((book) => <BookCard book={book} lang={lang} />)}
+    </div>
+  </div>
+</section>
+
+<script>
+  const catalog = document.querySelector<HTMLElement>('[data-catalog]');
+
+  if (catalog) {
+    const buttons = Array.from(catalog.querySelectorAll<HTMLButtonElement>('[data-filter]'));
+    const cards = Array.from(catalog.querySelectorAll<HTMLElement>('.book-card[data-category]'));
+    const count = catalog.querySelector<HTMLElement>('[data-book-count]');
+    const allLabel = count?.dataset.all ?? '';
+    const template = count?.dataset.template ?? '{shown} / {total}';
+    const total = cards.length;
+
+    const applyFilter = (filter: string) => {
+      let shown = 0;
+
+      for (const card of cards) {
+        const visible = filter === 'all' || card.dataset.category === filter;
+        card.hidden = !visible;
+        if (visible) shown += 1;
+      }
+
+      if (count) {
+        count.textContent =
+          filter === 'all'
+            ? allLabel
+            : template.replace('{shown}', String(shown)).replace('{total}', String(total));
+      }
+    };
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter ?? 'all';
+        for (const other of buttons) {
+          other.setAttribute('aria-pressed', String(other === button));
+        }
+        applyFilter(filter);
+      });
+    }
+  }
+</script>

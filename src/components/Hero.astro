@@ -1,0 +1,102 @@
+﻿---
+import { Image } from 'astro:assets';
+import logoJgg from '../assets/logo-jgg.png';
+import leoCover from '../assets/covers/leo-bolt.jpg';
+import terapiaCover from '../assets/covers/terapia-abuela.jpg';
+import sopaCover from '../assets/covers/sopa-vol2.jpg';
+import Icon from './Icon.astro';
+import { copy, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = copy[lang];
+const isEs = lang === 'es';
+const catalogHref = isEs ? '#libros' : '#books';
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <div class="shell hero__grid">
+    <div class="hero__copy">
+      <p class="eyebrow">{c.hero.eyebrow}</p>
+      <h1 class="hero__title" id="hero-title" set:html={c.hero.titleHtml}></h1>
+      <p class="hero__lead">{c.hero.lead}</p>
+
+      <div class="hero__actions">
+        <a
+          class="btn btn--navy"
+          href={c.authorUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          data-track="hero-author"
+        >
+          {c.hero.primary}
+          <span class="sr-only"> ({c.openInNewTab})</span>
+          <Icon name="arrow-up-right" size={17} />
+        </a>
+        <a class="hero__secondary" href={catalogHref}>
+          {c.hero.secondary}
+          <Icon name="arrow-down" size={15} />
+        </a>
+      </div>
+
+      <p class="hero__note">{c.hero.note}</p>
+    </div>
+
+    <div class="hero-art">
+      <div class="hero-art__panel">
+        <span class="hero-art__glow" aria-hidden="true"></span>
+
+        <div class="hero-art__seal">
+          <Image
+            src={logoJgg}
+            alt={c.about.logoAlt}
+            widths={[160, 240, 320]}
+            sizes="(max-width: 960px) 22vw, 124px"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+
+        <span class="hero-art__badge">{c.hero.artBadge}</span>
+
+        <div class="hero-art__book hero-art__book--left">
+          <Image
+            src={leoCover}
+            alt={c.coverAlt('Leo Bolt and the Stolen Sun')}
+            widths={[280, 420, 560]}
+            sizes="(max-width: 960px) 33vw, 200px"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+
+        <div class="hero-art__book hero-art__book--center">
+          <Image
+            src={terapiaCover}
+            alt={c.coverAlt('Terapia de abuela')}
+            widths={[320, 460, 600]}
+            sizes="(max-width: 960px) 40vw, 245px"
+            loading="eager"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
+
+        <div class="hero-art__book hero-art__book--right">
+          <Image
+            src={sopaCover}
+            alt={c.coverAlt('Sopa de Letras en Letra Grande (Vol. 2)')}
+            widths={[280, 420, 560]}
+            sizes="(max-width: 960px) 33vw, 200px"
+            loading="eager"
+            decoding="async"
+          />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+

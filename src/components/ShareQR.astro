@@ -1,0 +1,66 @@
+---
+import Icon from './Icon.astro';
+import { copy, type Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = copy[lang];
+const isEs = lang === 'es';
+const sectionId = isEs ? 'compartir' : 'share';
+---
+
+<section class="share" id={sectionId} aria-labelledby="share-title">
+  <div class="shell share__grid">
+    <div class="share__copy">
+      <p class="eyebrow">{c.share.eyebrow}</p>
+      <h2 class="section-title" id="share-title">{c.share.title}</h2>
+      <p class="share__body">{c.share.body}</p>
+
+      <div class="share-tip">
+        <p class="share-tip__title">{c.share.tipTitle}</p>
+        <ul>
+          {c.share.tips.map((tip) => <li>{tip}</li>)}
+        </ul>
+      </div>
+
+      <div class="share__downloads">
+        <a
+          class="btn btn--outline"
+          href="/qr-catalogo.svg"
+          download="qr-catalogo-jason-guerra.svg"
+          type="image/svg+xml"
+        >
+          <Icon name="download" size={16} />
+          {c.share.downloadSvg}
+        </a>
+        <a
+          class="btn btn--outline"
+          href="/qr-catalogo.png"
+          download="qr-catalogo-jason-guerra.png"
+          type="image/png"
+        >
+          <Icon name="download" size={16} />
+          {c.share.downloadPng}
+        </a>
+      </div>
+      <p class="share__hint">{c.share.hint}</p>
+    </div>
+
+    <div class="qr-card">
+      <div class="qr-card__frame">
+        <img
+          src="/qr-catalogo.svg"
+          alt={c.share.qrAlt}
+          width="1024"
+          height="1024"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+      <p class="qr-card__caption">{c.share.qrCaption}</p>
+    </div>
+  </div>
+</section>
