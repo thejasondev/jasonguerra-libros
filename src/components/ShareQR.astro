@@ -15,14 +15,23 @@ const sectionId = isEs ? 'compartir' : 'share';
 <section class="share" id={sectionId} aria-labelledby="share-title">
   <div class="shell share__grid">
     <div class="share__copy">
-      <p class="eyebrow">{c.share.eyebrow}</p>
+      <p class="eyebrow eyebrow--wide">{c.share.eyebrowWide}</p>
+      <p class="eyebrow eyebrow--compact">{c.share.eyebrowCompact}</p>
       <h2 class="section-title" id="share-title">{c.share.title}</h2>
-      <p class="share__body">{c.share.body}</p>
+      <p class="share__body share__body--wide">{c.share.bodyWide}</p>
+      <p class="share__body share__body--compact">{c.share.bodyCompact}</p>
 
-      <div class="share-tip">
-        <p class="share-tip__title">{c.share.tipTitle}</p>
+      <div class="share-tip share-tip--wide">
+        <p class="share-tip__title">{c.share.tipTitleWide}</p>
         <ul>
-          {c.share.tips.map((tip) => <li>{tip}</li>)}
+          {c.share.tipsWide.map((tip) => <li>{tip}</li>)}
+        </ul>
+      </div>
+
+      <div class="share-tip share-tip--compact">
+        <p class="share-tip__title">{c.share.tipTitleCompact}</p>
+        <ul>
+          {c.share.tipsCompact.map((tip) => <li>{tip}</li>)}
         </ul>
       </div>
 
@@ -49,18 +58,46 @@ const sectionId = isEs ? 'compartir' : 'share';
       <p class="share__hint">{c.share.hint}</p>
     </div>
 
-    <div class="qr-card">
-      <div class="qr-card__frame">
-        <img
-          src="/qr-catalogo.svg"
-          alt={c.share.qrAlt}
-          width="1024"
-          height="1024"
-          loading="lazy"
-          decoding="async"
-        />
+    <div class="qr-stack">
+      <div class="qr-card qr-card--catalog">
+        <p class="qr-card__kicker">{c.share.catalogKicker}</p>
+        <div class="qr-card__frame">
+          <img
+            src="/qr-catalogo.svg"
+            alt={c.share.qrAlt}
+            width="1024"
+            height="1024"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="qr-card__caption-wrap qr-card__caption-wrap--wide">
+          <p class="qr-card__caption">{c.share.qrCaptionWide}</p>
+          <p class="qr-card__sub">{c.share.qrCaptionSubWide}</p>
+        </div>
+        <div class="qr-card__caption-wrap qr-card__caption-wrap--compact">
+          <p class="qr-card__caption">{c.share.qrCaptionCompact}</p>
+          <p class="qr-card__sub">{c.share.qrCaptionSubCompact}</p>
+        </div>
       </div>
-      <p class="qr-card__caption">{c.share.qrCaption}</p>
+
+      <div class="qr-card qr-card--author">
+        <p class="qr-card__kicker">{c.share.authorKicker}</p>
+        <div class="qr-card__frame">
+          <img
+            src="/qr-autor.svg"
+            alt={c.share.authorQrAlt}
+            width="1024"
+            height="1024"
+            loading="lazy"
+            decoding="async"
+          />
+        </div>
+        <div class="qr-card__caption-wrap">
+          <p class="qr-card__caption">{c.share.authorQrCaption}</p>
+          <p class="qr-card__sub">{c.share.authorQrCaptionSub}</p>
+        </div>
+      </div>
     </div>
   </div>
 </section>

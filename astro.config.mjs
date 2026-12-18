@@ -6,7 +6,7 @@ const rawSite =
   process.env.SITE_URL ||
   process.env.VERCEL_PROJECT_PRODUCTION_URL ||
   process.env.VERCEL_URL ||
-  'jasonguerra.vercel.app';
+  'jasonbooks.vercel.app';
 const site = rawSite.startsWith('http') ? rawSite.replace(/\/$/, '') : `https://${rawSite.replace(/\/$/, '')}`;
 
 export default defineConfig({

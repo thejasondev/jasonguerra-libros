@@ -16,7 +16,7 @@ interface Props {
 
 const { lang } = Astro.props;
 const c = copy[lang];
-const site = Astro.site ?? new URL('https://jasonguerra.vercel.app');
+const site = Astro.site ?? new URL('https://jasonbooks.vercel.app');
 const path = lang === 'es' ? '/' : '/en/';
 const jsonLd = buildHomeSchema(lang, site);
 ---

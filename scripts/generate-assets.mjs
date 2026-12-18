@@ -7,10 +7,11 @@ const rawSite =
   process.env.SITE_URL ||
   process.env.VERCEL_PROJECT_PRODUCTION_URL ||
   process.env.VERCEL_URL ||
-  'jasonguerra.vercel.app';
+  'jasonbooks.vercel.app';
 const site = (rawSite.startsWith('http') ? rawSite : `https://${rawSite}`).replace(/\/$/, '');
 const landing = `${site}/?utm_source=qr&utm_medium=print&utm_campaign=catalogo`;
-const target = process.env.QR_URL || landing;
+const catalogTarget = process.env.QR_URL || landing;
+const authorTarget = 'https://www.amazon.com/author/jasonguerra';
 
 const publicDir = fileURLToPath(new URL('../public/', import.meta.url));
 await mkdir(publicDir, { recursive: true });
@@ -24,15 +25,21 @@ const options = {
   },
 };
 
-await QRCode.toFile(join(publicDir, 'qr-catalogo.svg'), target, {
-  ...options,
-  type: 'svg',
-  width: 1024,
-});
-await QRCode.toFile(join(publicDir, 'qr-catalogo.png'), target, {
-  ...options,
-  type: 'png',
-  width: 1200,
-});
+const codes = [
+  { name: 'qr-catalogo', target: catalogTarget },
+  { name: 'qr-autor', target: authorTarget },
+];
 
-console.log(`QR generated → ${target}`);
+for (const { name, target } of codes) {
+  await QRCode.toFile(join(publicDir, `${name}.svg`), target, {
+    ...options,
+    type: 'svg',
+    width: 1024,
+  });
+  await QRCode.toFile(join(publicDir, `${name}.png`), target, {
+    ...options,
+    type: 'png',
+    width: 1200,
+  });
+  console.log(`QR ${name} → ${target}`);
+}
