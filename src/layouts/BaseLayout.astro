@@ -22,7 +22,8 @@ const enUrl = new URL('/en/', site).href;
 const ogImageUrl = new URL(ogImage ?? `/og/og-${lang}.png`, site).href;
 const ogAlt = ogImageAlt ?? c.seo.ogAlt;
 const jsonLdString = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : null;
-const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
+const googleVerification =
+  import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || 'NMpdxDKAQdXd2CeEluKcAM-tsnauInTJR5W92yywZLY';
 const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
 ---
 
