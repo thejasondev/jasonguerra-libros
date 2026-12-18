@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import logoMark from '../assets/logo-mark.png';
+import LogoMark from '../assets/logo-mark.svg';
 import Icon from './Icon.astro';
 import { copy, type Lang } from '../lib/i18n';
 
@@ -20,15 +19,8 @@ const sectionIds = isEs
 <header class="site-header">
   <div class="shell site-header__inner">
     <a class="brand" href={home} aria-label={`${c.brand} — ${c.nav.home}`}>
-      <Image
-        src={logoMark}
-        alt=""
-        width={42}
-        height={42}
-        class="brand__mark"
-        loading="eager"
-        decoding="async"
-      />
+      <LogoMark class="brand__mark" />
+      <span class="brand__rule" aria-hidden="true"></span>
       <span class="brand__text">
         <span class="brand__name">{c.brand}</span>
         <span class="brand__role">{c.brandRole}</span>

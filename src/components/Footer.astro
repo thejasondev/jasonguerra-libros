@@ -1,6 +1,5 @@
 ---
-import { Image } from 'astro:assets';
-import logoMark from '../assets/logo-mark.png';
+import LogoMark from '../assets/logo-mark.svg';
 import { copy, type Lang } from '../lib/i18n';
 
 interface Props {
@@ -20,7 +19,7 @@ const sectionIds = isEs
   <div class="shell">
     <div class="footer__top">
       <a class="footer-brand" href={home}>
-        <Image src={logoMark} alt="" width={42} height={42} loading="lazy" decoding="async" />
+        <LogoMark class="footer-brand__mark" />
         <span>
           <strong>{c.brand}</strong>
           <span>{c.footer.tagline}</span>
