@@ -1,0 +1,33 @@
+---
+import Icon from './Icon.astro';
+import { hubPath, booksForHub, type HubDef } from '../lib/hubs';
+import { hubCopy, hubNavCopy } from '../lib/hubContent';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  hub: HubDef;
+  lang: Lang;
+  index?: number;
+}
+
+const { hub, lang, index } = Astro.props;
+const hc = hubCopy[hub.id][lang];
+const nav = hubNavCopy[lang];
+const count = booksForHub(hub).length;
+const unit = count === 1 ? hc.bookSingular : hc.bookPlural;
+const href = hubPath(hub, lang);
+---
+
+<a class="hub-card" href={href} data-track={`hub-${hub.id}`}>
+  <span class="hub-card__top">
+    {typeof index === 'number' && <span class="hub-card__index">{String(index + 1).padStart(2, '0')}</span>}
+    <span class="hub-card__count">{count} {unit}</span>
+  </span>
+  <span class="hub-card__label">{hc.label}</span>
+  <span class="hub-card__title">{hc.title}</span>
+  <span class="hub-card__teaser">{hc.teaser}</span>
+  <span class="hub-card__cta">
+    {nav.cta}
+    <Icon name="arrow-right" size={15} />
+  </span>
+</a>

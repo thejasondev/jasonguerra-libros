@@ -4,21 +4,25 @@ import { copy, type Lang } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
+  home?: string;
 }
 
-const { lang } = Astro.props;
+const { lang, home } = Astro.props;
 const c = copy[lang];
 const isEs = lang === 'es';
-const home = isEs ? '/' : '/en/';
+const homePath = home ?? (isEs ? '/' : '/en/');
 const sectionIds = isEs
   ? { books: '#libros', about: '#autor', share: '#compartir' }
   : { books: '#books', about: '#about', share: '#share' };
+const booksHref = `${homePath}${sectionIds.books}`;
+const aboutHref = `${homePath}${sectionIds.about}`;
+const shareHref = `${homePath}${sectionIds.share}`;
 ---
 
 <footer class="site-footer">
   <div class="shell">
     <div class="footer__top">
-      <a class="footer-brand" href={home}>
+      <a class="footer-brand" href={homePath}>
         <LogoMark class="footer-brand__mark" />
         <span>
           <strong>{c.brand}</strong>
@@ -27,9 +31,9 @@ const sectionIds = isEs
       </a>
 
       <nav class="footer-nav" aria-label={c.footer.navLabel}>
-        <a href={sectionIds.books}>{c.nav.books}</a>
-        <a href={sectionIds.about}>{c.nav.about}</a>
-        <a href={sectionIds.share}>{c.nav.share}</a>
+        <a href={booksHref}>{c.nav.books}</a>
+        <a href={aboutHref}>{c.nav.about}</a>
+        <a href={shareHref}>{c.nav.share}</a>
         <a href={c.authorUrl} target="_blank" rel="noopener noreferrer">
           {c.nav.author}<span aria-hidden="true"> ↗</span>
         </a>

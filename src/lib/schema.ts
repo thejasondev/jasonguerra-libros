@@ -1,4 +1,6 @@
 import { AUTHOR_PAGE, bookDisplayTitle, books } from './books';
+import { booksForHub, type HubDef } from './hubs';
+import { hubCopy } from './hubContent';
 import { copy, type Lang } from './i18n';
 
 export function buildHomeSchema(lang: Lang, site: URL) {
@@ -57,5 +59,73 @@ export function buildHomeSchema(lang: Lang, site: URL) {
   return {
     '@context': 'https://schema.org',
     '@graph': [person, website, bookList],
+  };
+}
+
+export function buildHubSchema(lang: Lang, hub: HubDef, site: URL) {
+  const hc = hubCopy[hub.id][lang];
+  const c = copy[lang];
+  const base = site.href.replace(/\/$/, '');
+  const homePath = lang === 'es' ? '/' : '/en/';
+  const pagePath = lang === 'es' ? hub.esPath : hub.enPath;
+  const pageUrl = new URL(pagePath, site).href;
+  const homeUrl = new URL(homePath, site).href;
+  const hubBooks = booksForHub(hub);
+
+  const itemList = {
+    '@type': 'ItemList',
+    '@id': `${pageUrl}#books`,
+    name: hc.bookHeading,
+    numberOfItems: hubBooks.length,
+    itemListElement: hubBooks.map((book, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      item: {
+        '@type': 'Book',
+        name: bookDisplayTitle(book),
+        url: book.url,
+        inLanguage: book.language,
+        genre: hc.label,
+        author: book.author
+          ? { '@type': 'Person', name: book.author }
+          : { '@type': 'Person', name: 'Jason Guerra Gutierrez', url: `${base}/` },
+      },
+    })),
+  };
+
+  const collection = {
+    '@type': 'CollectionPage',
+    '@id': `${pageUrl}#webpage`,
+    url: pageUrl,
+    name: hc.title,
+    description: hc.metaDescription,
+    inLanguage: c.htmlLang,
+    isPartOf: { '@type': 'WebSite', name: c.seo.siteName, url: homeUrl },
+    about: { '@type': 'Person', name: 'Jason Guerra Gutierrez', url: `${base}/` },
+    mainEntity: { '@id': `${pageUrl}#books` },
+  };
+
+  const breadcrumb = {
+    '@type': 'BreadcrumbList',
+    '@id': `${pageUrl}#breadcrumb`,
+    itemListElement: [
+      {
+        '@type': 'ListItem',
+        position: 1,
+        name: lang === 'es' ? 'Inicio' : 'Home',
+        item: homeUrl,
+      },
+      {
+        '@type': 'ListItem',
+        position: 2,
+        name: hc.label,
+        item: pageUrl,
+      },
+    ],
+  };
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [collection, itemList, breadcrumb],
   };
 }

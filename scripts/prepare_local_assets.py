@@ -33,12 +33,15 @@ KINDLE_COVERS = {
     "manual-canada.jpg": "factory/humor/manual-cubano-canada/deliver/manual-cubano-canada-cover-kindle.jpg",
     "manual-miami.jpg": "factory/humor/manual-cubano-miami/deliver/manual-cubano-miami-cover-kindle.jpg",
     "manual-espana.jpg": "factory/humor/manual-cubano-espana/deliver/manual-cubano-espana-cover-kindle.jpg",
+    "manual-alemania.jpg": "factory/humor/manual-cubano-alemania/deliver/manual-cubano-alemania-cover-kindle.jpg",
     "lesson-planning.jpg": "factory/book1/deliver/Lesson-Planning-for-Teachers_cover-kindle.jpg",
     "learn-english-polyglot.jpg": "factory/english/book3-polyglot-method/deliver/learn-english-like-a-polyglot-cover-kindle.jpg",
     "ce-faci-asere.jpg": "factory/idiomas/ce-faci-asere/deliver/ce-faci-asere-cover-kindle.jpg",
     "leo-bolt.jpg": "factory/kids_stories/art/cover_leo-bolt-stolen-sun.jpg",
     "nova-night.jpg": "factory/kids_stories/art/cover_nova-night-forgot-to-end.jpg",
     "cuaderno-afasia.jpg": "factory/logopedia/afasia-vol1/cuaderno-de-afasia-cover-kindle.jpg",
+    "cuaderno-dislexia.jpg": "factory/logopedia/dislexia-vol1/cuaderno-de-dislexia-cover-kindle.jpg",
+    "estimulacion-cognitiva.jpg": "factory/logopedia/estimulacion-vol1/cover_front.png",
 }
 
 WRAP_COVERS = {

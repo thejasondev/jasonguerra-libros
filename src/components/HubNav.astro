@@ -1,0 +1,32 @@
+---
+import HubCard from './HubCard.astro';
+import { HUBS } from '../lib/hubs';
+import { hubNavCopy } from '../lib/hubContent';
+import type { Lang } from '../lib/i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const c = hubNavCopy[lang];
+const isEs = lang === 'es';
+const sectionId = isEs ? 'temas' : 'topics';
+const headingId = `${sectionId}-title`;
+---
+
+<section class="hub-nav" id={sectionId} aria-labelledby={headingId}>
+  <div class="shell">
+    <div class="hub-nav__head">
+      <div>
+        <p class="eyebrow">{c.eyebrow}</p>
+        <h2 class="section-title" id={headingId}>{c.title}</h2>
+      </div>
+      <p class="section-lead">{c.intro}</p>
+    </div>
+
+    <div class="hub-nav__grid">
+      {HUBS.map((hub, index) => <HubCard hub={hub} lang={lang} index={index} />)}
+    </div>
+  </div>
+</section>

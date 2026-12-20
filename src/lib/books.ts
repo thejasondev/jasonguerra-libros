@@ -6,6 +6,7 @@ import manualMexicoCover from '../assets/covers/manual-mexico.jpg';
 import manualCanadaCover from '../assets/covers/manual-canada.jpg';
 import manualMiamiCover from '../assets/covers/manual-miami.jpg';
 import manualEspanaCover from '../assets/covers/manual-espana.jpg';
+import manualAlemaniaCover from '../assets/covers/manual-alemania.jpg';
 import sopaVol1Cover from '../assets/covers/sopa-vol1.jpg';
 import sopaVol2Cover from '../assets/covers/sopa-vol2.jpg';
 import sudokuVol1Cover from '../assets/covers/sudoku-vol1.jpg';
@@ -16,6 +17,8 @@ import weeklyPlannerCover from '../assets/covers/planner-2027-weekly.jpg';
 import leoCover from '../assets/covers/leo-bolt.jpg';
 import novaCover from '../assets/covers/nova-night.jpg';
 import afasiaCover from '../assets/covers/cuaderno-afasia.jpg';
+import dislexiaCover from '../assets/covers/cuaderno-dislexia.jpg';
+import estimulacionCover from '../assets/covers/estimulacion-cognitiva.jpg';
 
 export type Category =
   | 'humor'
@@ -116,6 +119,19 @@ export const books: Book[] = [
     },
     url: 'https://books2read.com/manualespana',
     linkKind: 'books2read',
+  },
+  {
+    id: 'manual-alemania',
+    title: 'Manual del cubano recién llegado a Alemania',
+    category: 'humor',
+    language: 'es',
+    cover: manualAlemaniaCover,
+    blurb: {
+      es: '88 lecciones para sobrevivir al alemán, al Termin y al domingo cerrado sin perder el acento.',
+      en: '88 lessons to survive the German language, the Termin, and closed Sundays — accent intact.',
+    },
+    url: 'https://www.amazon.com/dp/B0HX1LK13Z',
+    linkKind: 'amazon',
   },
   {
     id: 'sopa-vol1',
@@ -250,6 +266,34 @@ export const books: Book[] = [
     },
     url: 'https://books2read.com/afasia',
     linkKind: 'books2read',
+  },
+  {
+    id: 'cuaderno-dislexia',
+    title: 'Cuaderno de Dislexia para Niños',
+    author: 'Zelma del Carmen Carballo Torres',
+    category: 'speech',
+    language: 'es',
+    cover: dislexiaCover,
+    blurb: {
+      es: 'Actividades de conciencia fonológica, lectura fluida y escritura para practicar en casa y en la escuela. También en ebook.',
+      en: 'Phonological awareness, reading fluency, and writing activities to practice at home and at school. Also available as an ebook.',
+    },
+    url: 'https://www.amazon.com/dp/B0HX1CXX6K',
+    linkKind: 'amazon',
+  },
+  {
+    id: 'estimulacion-cognitiva',
+    title: 'Estimulación Cognitiva y Memoria para Mayores',
+    author: 'Zelma del Carmen Carballo Torres',
+    category: 'speech',
+    language: 'es',
+    cover: estimulacionCover,
+    blurb: {
+      es: 'Más de 100 actividades en letra grande de memoria, atención, lenguaje y cálculo, con soluciones.',
+      en: 'More than 100 large-print activities covering memory, attention, language, and calculation, with solutions.',
+    },
+    url: 'https://www.amazon.com/dp/B0HX1879F1',
+    linkKind: 'amazon',
   },
 ];
 

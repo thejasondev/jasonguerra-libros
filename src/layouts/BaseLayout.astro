@@ -11,14 +11,26 @@ interface Props {
   ogImage?: string;
   ogImageAlt?: string;
   jsonLd?: Record<string, unknown>;
+  alternateEsPath?: string;
+  alternateEnPath?: string;
 }
 
-const { lang, title, description, path, ogImage, ogImageAlt, jsonLd } = Astro.props;
+const {
+  lang,
+  title,
+  description,
+  path,
+  ogImage,
+  ogImageAlt,
+  jsonLd,
+  alternateEsPath = '/',
+  alternateEnPath = '/en/',
+} = Astro.props;
 const c = copy[lang];
 const site = Astro.site ?? new URL('https://jasonbooks.vercel.app');
 const canonical = new URL(path, site).href;
-const esUrl = new URL('/', site).href;
-const enUrl = new URL('/en/', site).href;
+const esUrl = new URL(alternateEsPath, site).href;
+const enUrl = new URL(alternateEnPath, site).href;
 const ogImageUrl = new URL(ogImage ?? `/og/og-${lang}.png`, site).href;
 const ogAlt = ogImageAlt ?? c.seo.ogAlt;
 const jsonLdString = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : null;

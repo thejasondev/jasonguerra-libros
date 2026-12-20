@@ -1,0 +1,255 @@
+---
+import { Image } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import BookCard from '../components/BookCard.astro';
+import HubCard from '../components/HubCard.astro';
+import Icon from '../components/Icon.astro';
+import { bookDisplayTitle } from '../lib/books';
+import { HUBS, booksForHub, getHub, hubPath, type HubId } from '../lib/hubs';
+import { hubCopy } from '../lib/hubContent';
+import { copy, type Lang } from '../lib/i18n';
+import { buildHubSchema } from '../lib/schema';
+
+interface Props {
+  hub: HubId;
+  lang: Lang;
+}
+
+const { hub: hubId, lang } = Astro.props;
+const hub = getHub(hubId);
+const hc = hubCopy[hub.id][lang];
+const c = copy[lang];
+const isEs = lang === 'es';
+const hubBooks = booksForHub(hub);
+const path = hubPath(hub, lang);
+const home = isEs ? '/' : '/en/';
+const catalogHref = `${home}${isEs ? '#libros' : '#books'}`;
+const booksSectionId = isEs ? 'libros' : 'books';
+const otherHubs = HUBS.filter((item) => item.id !== hub.id);
+const stackBooks = hubBooks.slice(0, 3);
+const count = hubBooks.length;
+const unit = count === 1 ? hc.bookSingular : hc.bookPlural;
+const site = Astro.site ?? new URL('https://jasonbooks.vercel.app');
+const jsonLd = buildHubSchema(lang, hub, site);
+const ui = isEs
+  ? {
+      home: 'Inicio',
+      topics: 'Temáticas',
+      breadcrumb: 'Ruta de navegación',
+      viewBooks: 'Ver los libros',
+      author: 'Página de autor',
+      highlights: 'Puntos clave',
+      available: 'Disponibles en Amazon',
+    }
+  : {
+      home: 'Home',
+      topics: 'Topics',
+      breadcrumb: 'Breadcrumb',
+      viewBooks: 'View the books',
+      author: 'Author page',
+      highlights: 'Highlights',
+      available: 'Available on Amazon',
+    };
+---
+
+<BaseLayout
+  lang={lang}
+  title={hc.metaTitle}
+  description={hc.metaDescription}
+  path={path}
+  alternateEsPath={hub.esPath}
+  alternateEnPath={hub.enPath}
+  jsonLd={jsonLd}
+>
+  <Header lang={lang} home={home} esHref={hub.esPath} enHref={hub.enPath} onHome={false} />
+
+  <main id="main">
+    <section class="hub-hero" aria-labelledby="hub-title">
+      <div class="shell hub-hero__grid">
+        <div class="hub-hero__copy">
+          <nav class="hub-breadcrumb" aria-label={ui.breadcrumb}>
+            <a href={home}>{ui.home}</a>
+            <span class="hub-breadcrumb__sep" aria-hidden="true">/</span>
+            <a href={`${home}#${isEs ? 'temas' : 'topics'}`}>{ui.topics}</a>
+            <span class="hub-breadcrumb__sep" aria-hidden="true">/</span>
+            <span aria-current="page">{hc.label}</span>
+          </nav>
+
+          <p class="eyebrow">{hc.heroEyebrow}</p>
+          <h1 class="hub-hero__title" id="hub-title">{hc.title}</h1>
+          <p class="hub-hero__lead">{hc.lead}</p>
+          <p class="hub-hero__intro">{hc.intro}</p>
+
+          <div class="hub-hero__actions">
+            <a class="btn btn--navy" href={`#${booksSectionId}`}>
+              {ui.viewBooks}
+              <Icon name="arrow-down" size={16} />
+            </a>
+            <a
+              class="hub-hero__link"
+              href={c.authorUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track={`hub-${hub.id}-author`}
+            >
+              {ui.author}
+              <Icon name="arrow-up-right" size={14} />
+              <span class="sr-only"> ({c.openInNewTab})</span>
+            </a>
+          </div>
+
+          <p class="hub-hero__meta">
+            <span class="hub-hero__pill">{count} {unit}</span>
+            <span>{ui.available}</span>
+          </p>
+        </div>
+
+        <div class="hub-hero__art">
+          <div class="hub-hero__stage" data-count={stackBooks.length}>
+            {
+              stackBooks.map((book) => (
+                <a
+                  class="hub-hero__book"
+                  href={book.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track={`hub-${hub.id}-cover-${book.id}`}
+                  aria-label={`${bookDisplayTitle(book)} — ${c.catalog.cta}`}
+                >
+                  <Image
+                    src={book.cover}
+                    alt={c.coverAlt(bookDisplayTitle(book))}
+                    widths={[240, 360, 520]}
+                    sizes="(max-width: 960px) 30vw, 200px"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </a>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="hub-highlights" aria-label={ui.highlights}>
+      <div class="shell hub-highlights__grid">
+        {
+          hc.highlights.map((item, index) => (
+            <article class="hub-highlight">
+              <span class="hub-highlight__num">{String(index + 1).padStart(2, '0')}</span>
+              <h2 class="hub-highlight__title">{item.title}</h2>
+              <p>{item.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class="hub-books" id={booksSectionId} aria-labelledby="hub-books-title">
+      <div class="shell">
+        <div class="hub-books__head">
+          <div>
+            <p class="eyebrow">{hc.bookKicker}</p>
+            <h2 class="section-title" id="hub-books-title">{hc.bookHeading}</h2>
+          </div>
+          <p class="hub-books__count">{count} {unit}</p>
+        </div>
+
+        <div class="book-grid" data-count={hubBooks.length}>
+          {hubBooks.map((book) => <BookCard book={book} lang={lang} />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="hub-guide" aria-labelledby="hub-guide-title">
+      <div class="shell hub-guide__grid">
+        <div class="hub-guide__intro">
+          <p class="eyebrow">{hc.guideEyebrow}</p>
+          <h2 class="section-title" id="hub-guide-title">{hc.guideTitle}</h2>
+        </div>
+
+        <ol class="hub-guide__list">
+          {
+            hc.guideItems.map((item, index) => (
+              <li class="hub-guide__item">
+                <span class="hub-guide__num" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.text}</p>
+                </div>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </section>
+
+    <section class="hub-faq" aria-labelledby="hub-faq-title">
+      <div class="shell hub-faq__grid">
+        <div class="hub-faq__intro">
+          <p class="eyebrow">{hc.faqEyebrow}</p>
+          <h2 class="section-title" id="hub-faq-title">{hc.faqTitle}</h2>
+        </div>
+
+        <div class="hub-faq__list">
+          {
+            hc.faqs.map((faq) => (
+              <details class="faq-item">
+                <summary>{faq.q}</summary>
+                <p>{faq.a}</p>
+              </details>
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="hub-nav hub-nav--more" aria-labelledby="other-hubs-title">
+      <div class="shell">
+        <div class="hub-nav__head">
+          <div>
+            <p class="eyebrow">{hc.otherHubsEyebrow}</p>
+            <h2 class="section-title" id="other-hubs-title">{hc.otherHubsTitle}</h2>
+          </div>
+        </div>
+
+        <div class="hub-nav__grid hub-nav__grid--four">
+          {
+            otherHubs.map((item) => (
+              <HubCard hub={item} lang={lang} index={HUBS.findIndex((entry) => entry.id === item.id)} />
+            ))
+          }
+        </div>
+      </div>
+    </section>
+
+    <section class="hub-cta" aria-labelledby="hub-cta-title">
+      <div class="shell hub-cta__inner">
+        <div class="hub-cta__copy">
+          <h2 id="hub-cta-title">{hc.ctaTitle}</h2>
+          <p>{hc.ctaText}</p>
+        </div>
+
+        <div class="hub-cta__actions">
+          <a
+            class="btn btn--gold"
+            href={c.authorUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track={`hub-${hub.id}-cta-author`}
+          >
+            {hc.ctaAuthor}
+            <span class="sr-only"> ({c.openInNewTab})</span>
+            <Icon name="arrow-up-right" size={16} />
+          </a>
+          <a class="btn btn--on-dark" href={catalogHref}>{hc.ctaCatalog}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <Footer lang={lang} home={home} />
+</BaseLayout>

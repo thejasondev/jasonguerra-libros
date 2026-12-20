@@ -5,20 +5,26 @@ import { copy, type Lang } from '../lib/i18n';
 
 interface Props {
   lang: Lang;
+  home?: string;
+  esHref?: string;
+  enHref?: string;
+  onHome?: boolean;
 }
 
-const { lang } = Astro.props;
+const { lang, home, esHref = '/', enHref = '/en/', onHome = true } = Astro.props;
 const c = copy[lang];
 const isEs = lang === 'es';
-const home = isEs ? '/' : '/en/';
+const homePath = home ?? (isEs ? '/' : '/en/');
 const sectionIds = isEs
   ? { books: '#libros', about: '#autor', share: '#compartir' }
   : { books: '#books', about: '#about', share: '#share' };
+const aboutHref = onHome ? sectionIds.about : `${homePath}${sectionIds.about}`;
+const shareHref = onHome ? sectionIds.share : `${homePath}${sectionIds.share}`;
 ---
 
 <header class="site-header">
   <div class="shell site-header__inner">
-    <a class="brand" href={home} aria-label={`${c.brand} — ${c.nav.home}`}>
+    <a class="brand" href={homePath} aria-label={`${c.brand} — ${c.nav.home}`}>
       <LogoMark class="brand__mark" />
       <span class="brand__rule" aria-hidden="true"></span>
       <span class="brand__text">
@@ -29,15 +35,15 @@ const sectionIds = isEs
 
     <nav class="site-nav" aria-label={isEs ? 'Navegación principal' : 'Primary navigation'}>
       <a class="site-nav__link" href={sectionIds.books}>{c.nav.books}</a>
-      <a class="site-nav__link" href={sectionIds.about}>{c.nav.about}</a>
-      <a class="site-nav__link" href={sectionIds.share}>{c.nav.share}</a>
+      <a class="site-nav__link" href={aboutHref}>{c.nav.about}</a>
+      <a class="site-nav__link" href={shareHref}>{c.nav.share}</a>
     </nav>
 
     <div class="header-actions">
       <div class="lang-switch" role="group" aria-label={isEs ? 'Idioma' : 'Language'}>
         <a
           class="lang-switch__link"
-          href="/"
+          href={esHref}
           hreflang="es"
           lang="es"
           aria-current={isEs ? 'true' : undefined}
@@ -46,7 +52,7 @@ const sectionIds = isEs
         </a>
         <a
           class="lang-switch__link"
-          href="/en/"
+          href={enHref}
           hreflang="en"
           lang="en"
           aria-current={!isEs ? 'true' : undefined}
