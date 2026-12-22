@@ -37,6 +37,8 @@ const jsonLdString = jsonLd ? JSON.stringify(jsonLd).replace(/</g, '\\u003c') : 
 const googleVerification =
   import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION || 'NMpdxDKAQdXd2CeEluKcAM-tsnauInTJR5W92yywZLY';
 const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
+const adsenseAccount =
+  import.meta.env.PUBLIC_GOOGLE_ADSENSE_ACCOUNT || 'ca-pub-9895390709408965';
 ---
 
 <!doctype html>
@@ -56,6 +58,7 @@ const bingVerification = import.meta.env.PUBLIC_BING_SITE_VERIFICATION;
     <meta name="color-scheme" content="light" />
     {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
     {bingVerification && <meta name="msvalidate.01" content={bingVerification} />}
+    {adsenseAccount && <meta name="google-adsense-account" content={adsenseAccount} />}
 
     <link rel="icon" href="/favicon.png" type="image/png" sizes="64x64" />
     <link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192" />
